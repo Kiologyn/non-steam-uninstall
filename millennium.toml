@@ -1,0 +1,27 @@
+[plugin]
+id = "com.kiologyn.non-steam-uninstall"
+name = "Non-Steam Uninstall"
+version = "0.1.0"
+author = "Kiologyn"
+description = "Remove a non-Steam game from the library and delete its Start In folder in one click."
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[compiler]
+# "dist" keeps builds out of Steam; install the .star by hand when testing.
+output_path = "dist/com.kiologyn.non-steam-uninstall.star"
+
+[dev]
+auto_restart = false
+reload_steamui_when = "never"
+
+[logger]
+padding = 0
+backend_prefix = "BCK"
+frontend_prefix = "FRT"
+webview_prefix = "WEB"
