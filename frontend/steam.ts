@@ -54,7 +54,7 @@ export async function otherShortcutsIn(folder: string, exceptAppid: number): Pro
 				const d = await appDetails(a.appid);
 				if (!d) return;
 				if (isInside(cleanPath(d.strShortcutStartDir), folder) || isInside(dirOf(d.strShortcutExe), folder)) {
-					found.push(a.display_name || String(a.appid));
+					found.push(a.display_name?.trim() || String(a.appid));
 				}
 			}),
 		),

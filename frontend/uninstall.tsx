@@ -37,7 +37,7 @@ const alert = (title: string, text: string) => showDialog({ title, body: text, a
 /** Asks, then deletes the game's Start In folder and removes the game from the library. */
 export async function uninstall(app: App) {
 	const appid = app.appid;
-	const name = app.display_name || String(appid);
+	const name = app.display_name?.trim() || String(appid);
 	try {
 		if (isRunning(appid)) {
 			await alert('Game is running', `Close "${name}" first, then try again.`);
